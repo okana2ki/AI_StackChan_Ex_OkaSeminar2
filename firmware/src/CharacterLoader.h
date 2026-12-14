@@ -8,6 +8,7 @@ struct CharacterData {
     String talkPrompt;  // 毎回の会話時に system role に追加する指示
     String selfTalkPrompt;      // 自発発話時のプロンプト
     String voice;    // TTS 話者ID。空の場合は SC_ExConfig の tts.voice を使用
+    String geminiVoice;  // Gemini Live 専用。空なら声を指定しない
     bool   memory = false;  // 長期記憶の有効・無効
 };
 

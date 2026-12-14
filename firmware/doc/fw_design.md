@@ -1,6 +1,12 @@
 # FW Design Information
 Notes on FW design, etc.
 
+## 岡ゼミ版の Gemini Live の声
+
+性格ファイル直下の任意項目 `gemini_voice` を CharacterLoader が読み、Robot が Gemini Live のネイティブ音声利用時に渡す。従来の TTS 用 `voice` は独立している。GeminiVoice.h の対応表で検証し、文字列リテラルへのポインタを保持する。接続・再接続ごとに `setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName` だけを追加する。未指定・空・未対応名では追加しない。
+
+起動時の `[Character] gemini_voice=...` は設定した名前を示す。未対応名は `Unknown gemini_voice` と記録する。実際の発声は本体で確認する。声の指定を解除するには項目を削除して設定を書き戻す。
+
 ## Task
 
 | Task name | function | Stack size [bytes] | Priority |

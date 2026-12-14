@@ -52,6 +52,7 @@ bool loadCharacter(const String& name, CharacterData& data) {
     data.talkPrompt  = doc["talk_prompt"].as<String>();
     data.selfTalkPrompt      = doc["self_talk_prompt"].as<String>();
     data.voice               = doc["voice"].as<String>();
+    data.geminiVoice         = doc["gemini_voice"] | "";
     data.memory              = doc["memory"] | false;
 
     Serial.printf("[Character] Loaded: %s (voice=%s memory=%s)\n",

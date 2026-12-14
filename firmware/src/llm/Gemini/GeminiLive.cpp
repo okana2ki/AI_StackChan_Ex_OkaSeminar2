@@ -10,6 +10,7 @@
 #include <ArduinoJson.h>
 #include "SpiRamJsonDocument.h"
 #include "GeminiLive.h"
+#include "GeminiVoice.h"
 #include "../ChatGPT/FunctionCall.h"    // GeminiとChatGPTのFunction Calling仕様は共通
 //#include "MCPClient.h"
 #include "Robot.h"
@@ -183,6 +184,9 @@ static void webSocketEvent(WStype_t type, uint8_t * payload, size_t length) {
                 sessionUpdateDoc["setup"]["systemInstruction"]["parts"][0]["text"] = p_this->role;
                 sessionUpdateDoc["setup"]["systemInstruction"]["parts"][1]["text"] = p_this->systemRole;
                 sessionUpdateDoc["setup"]["systemInstruction"]["parts"][2]["text"] = p_this->userInfo;
+#ifndef REALTIME_API_WITH_TTS
+                GeminiVoice::apply(sessionUpdateDoc, p_this->voiceName);
+#endif
 
                 // MCP tools listをfunctionとして挿入
                 //
@@ -449,6 +453,15 @@ GeminiLive::GeminiLive(llm_param_t param) : RealtimeLLMBase(param)
 
 }
 
+
+void GeminiLive::setVoice(const String& name) {
+    voiceName = GeminiVoice::lookup(name.c_str());
+    if (voiceName) {
+        Serial.printf("[Character] gemini_voice=%s\n", voiceName);
+    } else if (!name.isEmpty()) {
+        Serial.println("[Character] Unknown gemini_voice. Using default.");
+    }
+}
 
 void GeminiLive::load_role(){
   Serial.println("Load role from SPIFFS.");

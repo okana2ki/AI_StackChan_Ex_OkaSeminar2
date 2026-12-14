@@ -87,6 +87,12 @@ Robot::Robot(StackchanExConfig& config) : m_config(config)
       llm->enableMemory(charData.memory);
       llm->setTalkPrompt(charData.talkPrompt);
       llm->setSelfTalkPrompt(charData.selfTalkPrompt);
+#if !defined(REALTIME_API_WITH_TTS)
+      // initRtLLM と同じ条件で Gemini Live のみに渡す。
+      if (config.getExConfig().llm.type == LLM_TYPE_GEMINI) {
+        static_cast<GeminiLive*>(llm)->setVoice(charData.geminiVoice);
+      }
+#endif
       llm->load_role();   // enableMemory 変更後に role/systemRole を再構築
       Serial.printf("[Character] applied: %s\n", config.getExConfig().character.name.c_str());
     } else {
