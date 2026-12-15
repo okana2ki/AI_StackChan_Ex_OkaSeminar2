@@ -1296,6 +1296,8 @@ PowerShellで次を実行します。これはプログラムを作る作業だ�
 | ① | **設定ファイル**（第8章で書いたもの） | 約35秒 |
 | ② | **プログラム** | 初回は約15分、2回目からは約1分 |
 
+**①と②を続けて行うときは、①の `[SUCCESS]` を確認してから②に進みます。** ①で `No serial data received` と出たら、②に進まず、速度を変えずに先生を呼んでください。本体が「準備しています」に何度も戻るときも、設定を上書きする前に先生に相談してください。
+
 ### やり方A：VSCodeのボタンで（おすすめ）
 
 1. 2.のアイコンが表示されるためには、おそらく、VSCodeでfirmwareフォルダを開いていて、それをtrust（信頼）している必要があるはず
@@ -1313,7 +1315,11 @@ PowerShellで次を実行します。`COM5` の部分は自分の番号に置き
 ```powershell
 # ① 設定ファイル
 & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run -e m5stack-cores3-realtime -t uploadfs --upload-port COM5 -d "C:\stackchan2\firmware"
+```
 
+初回は①の `[SUCCESS]` を確認してから、次を実行します。
+
+```powershell
 # ② プログラム
 & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run -e m5stack-cores3-realtime -t upload --upload-port COM5 -d "C:\stackchan2\firmware"
 ```
