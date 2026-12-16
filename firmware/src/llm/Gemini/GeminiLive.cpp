@@ -430,8 +430,8 @@ GeminiLive::GeminiLive(llm_param_t param) : RealtimeLLMBase(param)
   // Google公式CAで署名・接続先名・有効期限を検証する（再接続時も同じ）。
   // 起動時のNTP同期が未完了なら期限検証で拒否され、同期後の再接続で復帰する。
   // 検証失敗時に beginSSL / setInsecure へ戻すとAPIキーが偽サイトに渡るため禁止。
-  // APIキーは URLクエリ ?key= で渡す（Gemini Live WebSocket の公式認証方式）。
-  // ヘッダ(x-goog-api-key)方式だと setup 直後にサーバ切断されるため。
+  // 実機で音声会話を確認した配布版の構成を維持するため、
+  // APIキーは URLクエリ ?key= と下の x-goog-api-key ヘッダーの両方に設定する。
   String wsUrl = "/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + param.api_key;
   webSocket.beginSslWithCA("generativelanguage.googleapis.com", 443, wsUrl.c_str(), root_ca_google_gemini);
 

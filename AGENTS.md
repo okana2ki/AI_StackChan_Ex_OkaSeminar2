@@ -65,7 +65,7 @@ upload_speed = 460800
 |---|---|---|
 | `responseModalities` | **指定しない** | ネイティブ音声モデルでは `code=1007` で切断される |
 | 音声の mime | `"mimeType": "audio/pcm;rate=16000"` | `mime_type`（snake_case）だと**返事が返らない** |
-| 認証 | URL クエリ `?key=` | ヘッダ `x-goog-api-key` だと接続直後に切断される |
+| 認証 | URL クエリ `?key=` とヘッダー `x-goog-api-key` を併用する | 片方を削除すると実機で会話を確認した配布版と異なる構成になる |
 | `realtimeInputConfig` | **追加しない** | 内蔵マイクでは発話開始が検知されず `turnComplete` が返らなくなる |
 | `tools` の `googleSearch` | **残す** | 消すと動作実績のある構成が崩れる |
 
@@ -339,7 +339,9 @@ $sb.ToString() -split "`n" | Where-Object { $_ -notmatch 'password|Bearer|sk-|AI
 ### 手順6・9　書き込み
 
 - 共通で、作業場所、my-project、安全対策完了、USB接続を確認する。現在のUSBシリアルポートを特定し、シリアルモニターを閉じる。上記の固定設定と初回ビルド後のパッチ・再ビルドを守る。uploadfs の前に必要なファイル一式が firmware/data にあるか確認し、本体だけにある必要な設定を消すおそれがあれば相談する。各処理のSUCCESSを確認し、失敗時は先に進まず原因を調べる。
-- **手順6の配布版のみ**、学生が保存・無料枠・追加確認なしを確認済みか確かめ、手順2の基準で配布版を再比較する。環境 m5stack-cores3-realtime、llm.type 3、character.name basic、servo_type M5_SCS、固定ライブラリ、速度、CONFIG_FROM_SPIFFS を確認する。相違時は書き込まず説明して止まる。ライブラリ更新や改造で解決しない。uploadfs → upload の両方が成功したら「両方の書き込みが成功したので、本体の画面を確認してください」と伝え、手順7の会話を案内する。
+- **手順6の配布版のみ**、学生が保存・無料枠・追加確認なしを確認済みか確かめ、手順2の基準で配布版を再比較する。環境 m5stack-cores3-realtime、llm.type 3、character.name basic、servo_type M5_SCS、固定ライブラリ、速度、CONFIG_FROM_SPIFFS を確認する。
+  - `GeminiLive.cpp` の URL クエリとヘッダーの併用が手順2の基準コミットと一致する場合、併用自体を理由に書き込みを止めたり、認証処理を変更したりしない。
+  - 配布版との相違や確認条件の不足があれば書き込まず説明して止まる。ライブラリ更新や改造で解決しない。uploadfs → upload の両方が成功したら「両方の書き込みが成功したので、本体の画面を確認してください」と伝え、手順7の会話を案内する。
 - **手順9の作品**では配布版との一致を求めず、学生と決めた変更を確認する。設定のみは uploadfs、プログラムのみは upload、両方ならこの順で行う。
 
 ### 手順8〜9　希望を聞いて作品を作る
